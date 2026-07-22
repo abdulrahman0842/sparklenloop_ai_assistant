@@ -1,4 +1,4 @@
-import { chromaCollection } from "../config/chroma"
+import { chromaCollection } from "../config/chroma.js"
 
 export const ingestData = async (product) => {
 
