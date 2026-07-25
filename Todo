@@ -20,3 +20,10 @@ Setup vector db with embedding Function
 - Generation
     Using user's query and retrieved products call LLM
     Return LLM response to user
+
+
+
+--- Issues ---
+data_retrieval.js 
+    line 37 - queryText should be array
+    line 33 - check chatHistory before checking lenght
