@@ -30,11 +30,12 @@ const generateCondensedQuery = async (query, chatHistory) => {
 export const retrieveData = async (query, chatHistory) => {
     try {
         let condensedQuery = query
-        if (chatHistory.length >= 2) {
+        if (chatHistory && chatHistory.length >= 2) {
             const response = await generateCondensedQuery(query, chatHistory)
             condensedQuery = response
         }
         const documents = await chromaCollection.query({ queryTexts: condensedQuery })
+        return documents
     } catch (error) {
         console.log('Error at retrieveData:', error)
     }
