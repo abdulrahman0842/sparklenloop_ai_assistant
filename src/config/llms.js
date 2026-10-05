@@ -4,12 +4,12 @@ import dotenv from "dotenv"
 dotenv.config()
 
 export const lightLLM = new ChatGroq({
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
     apiKey: process.env.GROQ_API_KEY,
-    temperature:0
+    temperature: 0
 })
 
 export const finalLLM = new ChatGroq({
-    model: "llama-3.1-8b-instant",
+    model: "openai/gpt-oss-120b",
     apiKey: process.env.GROQ_API_KEY
 })
