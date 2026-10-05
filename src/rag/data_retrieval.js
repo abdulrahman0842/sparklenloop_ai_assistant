@@ -1,7 +1,8 @@
 import { ChatPromptTemplate, MessagesPlaceholder } from "@langchain/core/prompts"
 import { lightLLM } from "../config/llms.js"
 import { chromaCollection } from "../config/chroma.js"
-
+import { supabase } from "../config/supabase.js"
+import { embedding } from "../config/embedding.js"
 const generateCondensedQuery = async (query, chatHistory) => {
     const prompt = ChatPromptTemplate.fromMessages([
         [
@@ -29,12 +30,21 @@ const generateCondensedQuery = async (query, chatHistory) => {
 
 export const retrieveData = async (query, chatHistory) => {
     try {
-        let condensedQuery = query
-        if (chatHistory && chatHistory.length >= 2) {
-            const response = await generateCondensedQuery(query, chatHistory)
-            condensedQuery = response
-        }
-        const documents = await chromaCollection.query({ queryTexts: condensedQuery })
+        // let condensedQuery = query
+        // if (chatHistory && chatHistory.length >= 2) {
+        //     const response = await generateCondensedQuery(query, chatHistory)
+        //     condensedQuery = response
+        // }
+
+        const query_embedding = await embedding.generate(query)
+        // Querying from Chroma DB
+        // const documents = await chromaCollection.query({ queryTexts: condensedQuery })
+
+        // Querying from Supabase 
+        const { data: documents, error } = await supabase.rpc('match_products', {
+            query_embedding: query_embedding,
+            match_count: 5
+        })
         return documents
     } catch (error) {
         console.log('Error at retrieveData:', error)

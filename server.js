@@ -11,10 +11,14 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
+app.get("/", async (req, res) => {
+    res.json({ status: "ok", port: Number(port), message: "Hello from LUMI" });
+});
 
-app.get("/", (req, res) => {
-    retrieveData("Who was he before becoming president?", [
-        new HumanMessage('Who is president of USA?'), new AIMessage('President of USA is Donald Trump')])
+app.get("/chat", async (req, res) => {
+    const message = req.message
+    const chatHistory = []
+    const data = await retrieveData(message, chatHistory)
     res.json({ status: "ok", port: Number(port) });
 });
 

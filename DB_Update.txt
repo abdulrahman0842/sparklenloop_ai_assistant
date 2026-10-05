@@ -1,0 +1,9 @@
+Updates required in production supabase db
+
+- Enable extention vector
+- Create column embedding in products table
+- Data type will be vector
+- Generate embeddings from already stored data 
+- Update each products with their respective vector
+
+-
