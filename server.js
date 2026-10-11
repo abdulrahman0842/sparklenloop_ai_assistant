@@ -4,6 +4,7 @@ import { retrieveData } from "./src/rag/data_retrieval.js";
 import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { generateEmbeddings } from "./src/rag/generate_embeddings.js";
 import { generateResponse } from "./src/rag/data_generation.js";
+import { getQueryIntent } from "./src/rag/query_intent.js";
 
 
 dotenv.config();
@@ -16,19 +17,10 @@ app.get("/", async (req, res) => {
     res.json({ status: "ok", port: Number(port), message: "Hello from LUMI" });
 });
 
-// const query = "Show me hyderabadi jewellery for a wedding function"
-// const data = await retrieveData(query, [])
-// console.log("Data", data)
-// const response = await generateResponse(data, query, [])
-// console.log("Response", response)
-
-app.get("/chat", async (req, res) => {
-    const message = req.message
-    const chatHistory = []
-    const data = await retrieveData(message, chatHistory)
-    const response = await generateResponse(data, message, chatHistory)
-
-    res.json({ status: "ok", port: Number(port) });
+app.post("/chat", async (req, res) => {
+    const message = req.body.message
+    const intent = await getQueryIntent(message)
+    res.json({ status: "ok", query_intent: intent });
 });
 
 app.listen(port, () => {
