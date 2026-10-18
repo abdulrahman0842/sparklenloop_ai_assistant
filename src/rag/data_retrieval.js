@@ -1,6 +1,6 @@
 import { ChatPromptTemplate, MessagesPlaceholder } from "@langchain/core/prompts"
 import { lightLLM } from "../config/llms.js"
-import { chromaCollection } from "../config/chroma.js"
+// import { chromaCollection } from "../config/chroma.js"
 import { supabase } from "../config/supabase.js"
 import { embedding } from "../config/embedding.js"
 const generateCondensedQuery = async (query, chatHistory) => {

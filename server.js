@@ -5,6 +5,8 @@ import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { generateEmbeddings } from "./src/rag/generate_embeddings.js";
 import { generateResponse } from "./src/rag/data_generation.js";
 import { getQueryIntent } from "./src/rag/query_intent.js";
+import { processQuery } from "./src/rag/process_query.js";
+import { errorHandler } from "./src/middlewares/errorHandler.js";
 
 
 dotenv.config();
@@ -19,9 +21,15 @@ app.get("/", async (req, res) => {
 
 app.post("/chat", async (req, res) => {
     const message = req.body.message
+
     const intent = await getQueryIntent(message)
-    res.json({ status: "ok", query_intent: intent });
+
+    const result = await processQuery(intent)
+
+    res.json(result);
 });
+
+app.use(errorHandler)
 
 app.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
