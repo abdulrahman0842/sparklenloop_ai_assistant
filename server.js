@@ -7,6 +7,7 @@ import { generateResponse } from "./src/rag/data_generation.js";
 import { getQueryIntent } from "./src/rag/query_intent.js";
 import { processQuery } from "./src/rag/process_query.js";
 import { errorHandler } from "./src/middlewares/errorHandler.js";
+import { getSampleProducts } from "./src/service/product_service.js";
 
 
 dotenv.config();
@@ -16,7 +17,8 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 
 app.get("/", async (req, res) => {
-    res.json({ status: "ok", port: Number(port), message: "Hello from LUMI" });
+    const data = await getSampleProducts()
+    res.json({ status: "ok", port: Number(port), message: "Hello from LUMI", products: data });
 });
 
 app.post("/chat", async (req, res) => {
@@ -26,7 +28,7 @@ app.post("/chat", async (req, res) => {
 
     const result = await processQuery(intent)
 
-    res.json(result);
+    res.json({ result, intent });
 });
 
 app.use(errorHandler)
