@@ -1,4 +1,5 @@
 import { supabase } from "../config/supabase.js"
+import { embedding } from "../config/embedding.js"
 
 export const getProducts = async (filters) => {
     let query = supabase.from('products_with_variants').select('*')
@@ -20,3 +21,25 @@ export const getProducts = async (filters) => {
 
     return data ?? []
 }
+
+export const searchProductsSemantic = async (query) => {
+
+    // Generate query embedding
+    const queryEmbedding = await embedding.generate(query)
+    console.log(queryEmbedding)
+    // Perform vector similarity search
+    const { data, error } = await supabase.rpc(
+        "match_products",
+        {
+            query_embedding: queryEmbedding,
+            match_threshold: 0.5,
+            match_count: 10
+        }
+    );
+
+    if (error) {
+        throw new Error(`Semantic search failed: ${error.message}`);
+    }
+
+    return data ?? [];
+};
