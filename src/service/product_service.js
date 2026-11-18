@@ -16,7 +16,7 @@ export const getProducts = async (filters) => {
     }
     const { data, error } = await query
     if (error) {
-        throw new Error(error)
+        throw new Error(error.message)
     }
 
     return data ?? []
