@@ -32,7 +32,7 @@ export const searchProductsSemantic = async (query) => {
         "match_products",
         {
             query_embedding: queryEmbedding,
-            match_threshold: 0.5,
+            // match_threshold: 0.5,
             match_count: 10
         }
     );
