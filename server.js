@@ -1,9 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
-import { getQueryIntent } from "./src/rag/query_intent.js";
-import { processQuery } from "./src/rag/process_query.js";
 import { errorHandler } from "./src/middlewares/errorHandler.js";
 import cors from "cors"
+import { chatController } from "./src/controller/ChatController.js"
 
 dotenv.config();
 const app = express();
@@ -25,12 +24,11 @@ app.get("/", async (req, res) => {
 
 app.post("/api/chat", async (req, res) => {
     const message = req.body.message
- 
-    const intent = await getQueryIntent(message)
 
-    const result = await processQuery(intent)
+    const response = await chatController(message)
 
-    res.json({ products: result.products, aiResponse: result.response });
+    res.json({ products: response.products, aiResponse: response.response });
+
 });
 
 app.use(errorHandler)
