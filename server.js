@@ -30,7 +30,7 @@ app.post("/api/chat", async (req, res) => {
 
     const result = await processQuery(intent)
 
-    res.json({ products: result.products, aiResponse: null });
+    res.json({ products: result.products, aiResponse: result.response });
 });
 
 app.use(errorHandler)
