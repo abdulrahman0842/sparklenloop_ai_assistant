@@ -2,7 +2,7 @@ import { supabase } from "../config/supabase.js"
 import { embedding } from "../config/embedding.js"
 
 export const getProducts = async (filters) => {
-    let query = supabase.from('products_with_variants').select('*')
+    let query = supabase.from('products').select('id,name,description,price,"thumbnailImage",category,discount,category_id,slug')
 
     if (filters.category) {
         query = query.eq('category', filters.category)
@@ -33,7 +33,7 @@ export const searchProductsSemantic = async (query) => {
         {
             query_embedding: queryEmbedding,
             // match_threshold: 0.5,
-            match_count: 10
+            match_count: 5
         }
     );
 
