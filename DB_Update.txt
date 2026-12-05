@@ -6,4 +6,5 @@ Updates required in production supabase db
 - Generate embeddings from already stored data 
 - Update each products with their respective vector
 
--
+For sparklenloop e commerce
+- update view to include slug in the view   

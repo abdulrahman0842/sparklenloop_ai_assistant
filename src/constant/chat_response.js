@@ -1,4 +1,4 @@
-const response = {
+export const mockServerResponse = {
     "products": [
         {
             "id": 23, "name": "The Twin Leaf Wrap Ring",

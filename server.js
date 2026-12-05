@@ -41,7 +41,7 @@ app.post("/api/chat", async (req, res) => {
     );
 
     const response = await chatController(message)
-    console.log(response)
+    
     res.json({ products: response.products, aiResponse: response.response });
 
 });
