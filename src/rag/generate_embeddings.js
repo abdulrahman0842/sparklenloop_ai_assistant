@@ -28,5 +28,6 @@ export const generateEmbeddings = async () => {
         console.log(error)
 
     }
+    console.log('Completed')
 
 }
