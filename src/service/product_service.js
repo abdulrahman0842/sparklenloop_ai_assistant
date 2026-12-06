@@ -7,11 +7,11 @@ export const getProducts = async (filters) => {
     if (filters.category) {
         query = query.eq('category', filters.category)
     }
-    if (filters.max_price) {
+    if (filters.max_price != null) {
         query = query.lte('price', filters.max_price)
     }
 
-    if (filters.min_price) {
+    if (filters.min_price != null) {
         query = query.gte('price', filters.min_price)
     }
     const { data, error } = await query
