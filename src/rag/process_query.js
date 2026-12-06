@@ -18,7 +18,7 @@ export const processQuery = async (query_intent) => {
     if (retrieval === "structured") {
 
         const data = await getProducts(filters)
-        
+
         if (!data || data.length === 0) {
             return {
                 products: null,
@@ -26,7 +26,7 @@ export const processQuery = async (query_intent) => {
 
             }
         }
-        
+
         if (query_intent.intent === "recommendation") {
             return {
                 products: data,
