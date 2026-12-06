@@ -1,6 +1,8 @@
 // import { InferenceClient } from "@huggingface/inference"
 import dotenv from "dotenv"
 import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai"
+import { getRequiredEnv } from "./env.js";
+
 dotenv.config()
 
 // const client = new InferenceClient(process.env.HF_TOKEN)
@@ -15,16 +17,13 @@ dotenv.config()
 //     }
 // }
 
+const GEMINI_API_KEY = getRequiredEnv("GEMINI_API_KEY");
+
 const model = new GoogleGenerativeAIEmbeddings({
-    apiKey: process.env.GEMINI_API_KEY,
+    apiKey: GEMINI_API_KEY,
     model: "gemini-embedding-001",
 });
 export const embedding = {
-    generate: async (input) => {
-        return await model.embedQuery(input);
-    },
-
-    generateDocuments: async (inputs) => {
-        return await model.embedDocuments(inputs);
-    }
+    generate: async (input) => model.embedQuery(input),
+    generateDocuments: async (inputs) => model.embedDocuments(inputs)
 };
